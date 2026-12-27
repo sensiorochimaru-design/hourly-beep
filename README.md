@@ -1,38 +1,40 @@
-# Hourly Beep — Casio Style
+# Hourly Beep
 
-A small mobile web app that beeps every hour on the hour, like the
-hourly signal (SIG) on a Casio F-91W digital watch.
+A digital-watch style hourly signal app: beep-beep every hour, on
+the hour, exactly on time — plus custom alarms with your own text
+and sounds.
 
-Built by Prasoon (sensiorochimaru-design) while learning GitHub.
+**Made by Prasoon Shrestha 🇳🇵** while learning GitHub and Android.
 
-## Features
+## Android app (v1.8)
 
-- Casio-style LCD watch face with live time and date
-- Double beep (beep-beep) every hour, on the hour
-- Optional vibration
-- Optional night silence (23:00–06:00)
-- Test beep button
-- Keeps the screen awake while enabled (where supported)
-- Installable to the home screen (PWA manifest)
+Native Kotlin app in [`android/`](android/) — no AndroidX, no
+external dependencies, Android 8.0+.
 
-## How to use
+- Hourly beep exactly on the hour (alarm-clock alarm, works with
+  screen off / app closed), sampled real watch beep sound
+- Custom alarms with label text (e.g. "Wake up", "Work"), daily
+- Alarm sounds: original beep, gentle chime, digital alarm, bell,
+  or your own music/sound file from the phone
+- Alarm rings 13 seconds; big full-screen **Stop** / **Snooze
+  5 min** buttons
+- 12-hour / 24-hour clock selection
+- Double beep, vibrate, night silence options
 
-1. Open `index.html` in a mobile browser.
-2. Tap **Turn ON hourly beep** — you will hear a confirmation beep,
-   just like turning on SIG on the watch.
-3. Keep the page open. It beeps at :00 every hour.
+Build instructions: [`android/BUILD.md`](android/BUILD.md).
+Note: the sampled beep PCM assets are binary and not in this repo;
+see `android/app/src/main/assets/README.md` to recreate them
+(the app falls back to a synthesized beep without them).
 
-> Note: browsers can pause sound when a tab is fully closed.
-> For a true always-on alarm, a native Android app with a
-> foreground service / exact alarm is the next step.
+## Web version
 
-## Tech
-
-Plain HTML, CSS and JavaScript. The beep is generated with the
-Web Audio API (square wave, ~2 kHz) — no audio files needed.
+`index.html` + `manifest.json` — a small mobile web app with an
+LCD watch face that beeps on the hour while the page stays open.
+Installable to the home screen (PWA manifest).
 
 ## Roadmap
 
-- [ ] Native Android version (Kotlin) with exact alarms
+- [x] Native Android version (Kotlin) with exact alarms
+- [x] Custom alarms with text and sounds
+- [ ] Google Play Store release
 - [ ] Half-hour beep option
-- [ ] Different beep sounds

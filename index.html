@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
-<title>Hourly Beep — Casio Style</title>
+<title>Hourly Beep</title>
 <link rel="manifest" href="manifest.json">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,7 +57,7 @@
 <body>
 <div class="watch">
   <div class="brand">HOURLY BEEP</div>
-  <div class="model">SIG • ALARM • F-91W STYLE</div>
+  <div class="model">SIG • ALARM</div>
   <div class="lcd">
     <div class="date" id="date">---</div>
     <div class="time"><span id="time">--:--</span><span class="seconds" id="seconds"> --</span></div>
@@ -71,7 +71,7 @@
     <label>Vibrate<input type="checkbox" id="vibrate" checked></label>
     <label>Night silence 23–06<input type="checkbox" id="night"></label>
   </div>
-  <p class="note">Like the Casio F-91W hourly signal: beep-beep every hour on the hour.
+  <p class="note">Hourly signal: beep-beep every hour on the hour.
   Keep this page open (screen can dim). Browsers may pause sound if the tab is fully closed —
   install it to your home screen for best results.</p>
 </div>
@@ -87,19 +87,25 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
   }
 
-  // Casio-style beep: short high square-wave tone (~2 kHz)
-  function beepOnce(startAt, duration = 0.12) {
-    const osc = audioCtx.createOscillator();
+  // Casio-style beep: smooth sine tone (~2 kHz) with gentle envelope,
+  // like a real piezo beeper. Square waves sound harsh/buzzy.
+  function beepOnce(startAt, duration = 0.14) {
     const gain = audioCtx.createGain();
-    osc.type = 'square';
-    osc.frequency.value = 2093; // C7, close to Casio beeper pitch
     gain.gain.setValueAtTime(0.0001, startAt);
-    gain.gain.exponentialRampToValueAtTime(0.25, startAt + 0.01);
-    gain.gain.setValueAtTime(0.25, startAt + duration - 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.22, startAt + 0.015);
+    gain.gain.setValueAtTime(0.22, startAt + duration - 0.035);
     gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(startAt);
-    osc.stop(startAt + duration + 0.05);
+    gain.connect(audioCtx.destination);
+    [2048, 4096].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      g.gain.value = i === 0 ? 1 : 0.12;
+      osc.connect(g).connect(gain);
+      osc.start(startAt);
+      osc.stop(startAt + duration + 0.05);
+    });
   }
 
   function playSignal() {

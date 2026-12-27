@@ -1,0 +1,14 @@
+# Build output and binaries
+*.apk
+*.aab
+*.idsig
+build/
+android/build/
+
+# Signing keys — never commit
+*.keystore
+*.jks
+
+# Sampled beep assets (binary, see android/app/src/main/assets/README.md)
+*.pcm
+*.wav

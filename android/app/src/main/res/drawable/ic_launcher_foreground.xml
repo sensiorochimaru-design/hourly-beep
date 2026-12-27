@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Casio-style watch face: dark body, LCD, beep arcs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#161616"
+        android:pathData="M24,18 h60 a10,10 0 0 1 10,10 v52 a10,10 0 0 1 -10,10 h-60 a10,10 0 0 1 -10,-10 v-52 a10,10 0 0 1 10,-10 z"/>
+    <path android:fillColor="#B8C4A8"
+        android:pathData="M26,36 h56 v30 h-56 z"/>
+    <path android:fillColor="#1A1F14"
+        android:pathData="M32,44 h8 v4 h-8 z M44,44 h8 v4 h-8 z M32,52 h8 v4 h-8 z M44,52 h8 v4 h-8 z M56,52 h4 v4 h-4 z M64,44 h12 v4 h-12 z M64,52 h12 v4 h-12 z"/>
+    <path android:fillColor="#F5C518"
+        android:pathData="M30,74 h48 v5 h-48 z"/>
+    <path android:strokeColor="#4DA3FF" android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M82,26 a14,14 0 0 1 0,14"/>
+    <path android:strokeColor="#4DA3FF" android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M88,20 a22,22 0 0 1 0,26"/>
+</vector>
